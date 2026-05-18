@@ -1,0 +1,302 @@
+{
+  "info": {
+    "name": "Salesforce Spring Boot Interview APIs",
+    "description": "Complete test collection for all 5 Spring Boot practice projects",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Project 1 — Employee API (8080)",
+      "item": [
+        {
+          "name": "GET All Employees",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/employees" }
+          }
+        },
+        {
+          "name": "GET Employee by ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/employees/1" }
+          }
+        },
+        {
+          "name": "GET Employee NOT FOUND (404)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/employees/999" }
+          }
+        },
+        {
+          "name": "GET Employees by Department",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/employees?department=IT" }
+          }
+        },
+        {
+          "name": "POST Create Employee",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jane Doe\",\n  \"department\": \"Engineering\",\n  \"email\": \"jane@example.com\",\n  \"salary\": 120000.0\n}"
+            },
+            "url": { "raw": "http://localhost:8080/employees" }
+          }
+        },
+        {
+          "name": "POST Create Employee — 400 Validation Error",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"department\": \"\",\n  \"email\": \"invalid-email\",\n  \"salary\": -100\n}"
+            },
+            "url": { "raw": "http://localhost:8080/employees" }
+          }
+        },
+        {
+          "name": "POST Create Employee — 409 Duplicate Email",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Duplicate\",\n  \"department\": \"IT\",\n  \"email\": \"alice@example.com\",\n  \"salary\": 90000\n}"
+            },
+            "url": { "raw": "http://localhost:8080/employees" }
+          }
+        },
+        {
+          "name": "PUT Update Employee",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alice Johnson Updated\",\n  \"department\": \"Engineering\",\n  \"email\": \"alice@example.com\",\n  \"salary\": 105000.0\n}"
+            },
+            "url": { "raw": "http://localhost:8080/employees/1" }
+          }
+        },
+        {
+          "name": "DELETE Employee",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "http://localhost:8080/employees/1" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Project 2 — Product API (8081)",
+      "item": [
+        {
+          "name": "GET All Products",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8081/products" }
+          }
+        },
+        {
+          "name": "GET Low Stock (threshold=5)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8081/products/low-stock?threshold=5" }
+          }
+        },
+        {
+          "name": "GET Products by Category",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8081/products?category=Electronics" }
+          }
+        },
+        {
+          "name": "POST Create Product",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Mechanical Keyboard\",\n  \"category\": \"Electronics\",\n  \"price\": 149.99,\n  \"stockQuantity\": 20,\n  \"description\": \"Clicky mechanical keyboard\"\n}"
+            },
+            "url": { "raw": "http://localhost:8081/products" }
+          }
+        },
+        {
+          "name": "PATCH Adjust Stock (sell 3 units)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"delta\": -3 }"
+            },
+            "url": { "raw": "http://localhost:8081/products/1/stock" }
+          }
+        },
+        {
+          "name": "PATCH Adjust Stock — 409 Insufficient Stock",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"delta\": -9999 }"
+            },
+            "url": { "raw": "http://localhost:8081/products/1/stock" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Project 3 — Order API (8082)",
+      "item": [
+        {
+          "name": "POST Create Order",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"totalAmount\": 350.00,\n  \"notes\": \"Please ship ASAP\"\n}"
+            },
+            "url": { "raw": "http://localhost:8082/orders?customerId=1" }
+          }
+        },
+        {
+          "name": "GET Order by ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8082/orders/1" }
+          }
+        },
+        {
+          "name": "GET Orders — Filter by Status SHIPPED",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8082/orders?status=SHIPPED" }
+          }
+        },
+        {
+          "name": "PUT Update Status — CREATED to SHIPPED",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"status\": \"SHIPPED\" }"
+            },
+            "url": { "raw": "http://localhost:8082/orders/1/status" }
+          }
+        },
+        {
+          "name": "PUT Update Status — Invalid Transition (422)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"status\": \"CREATED\" }"
+            },
+            "url": { "raw": "http://localhost:8082/orders/3/status" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Project 4 — Student API (8083)",
+      "item": [
+        {
+          "name": "POST Create Student — Valid",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Eve Turner\",\n  \"email\": \"eve@uni.edu\",\n  \"age\": 22,\n  \"major\": \"Physics\",\n  \"gpa\": 3.8\n}"
+            },
+            "url": { "raw": "http://localhost:8083/students" }
+          }
+        },
+        {
+          "name": "POST Create Student — 400 All Validation Errors",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"X\",\n  \"email\": \"not-valid\",\n  \"age\": 200,\n  \"major\": \"A\",\n  \"gpa\": 5.0\n}"
+            },
+            "url": { "raw": "http://localhost:8083/students" }
+          }
+        },
+        {
+          "name": "GET All Students",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8083/students" }
+          }
+        },
+        {
+          "name": "GET Students by Major",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8083/students?major=Computer Science" }
+          }
+        },
+        {
+          "name": "GET Student by ID — 404",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8083/students/999" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Project 5 — Logging API (8084)",
+      "item": [
+        {
+          "name": "GET All Employees (observe INFO logs)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8084/employees" }
+          }
+        },
+        {
+          "name": "GET Employee by ID (observe DEBUG logs)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8084/employees/1" }
+          }
+        },
+        {
+          "name": "GET Employee 404 (observe ERROR log)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8084/employees/999" }
+          }
+        },
+        {
+          "name": "POST Create Employee (observe WARN on duplicate)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test User\",\n  \"department\": \"QA\",\n  \"email\": \"alice@example.com\",\n  \"salary\": 80000\n}"
+            },
+            "url": { "raw": "http://localhost:8084/employees" }
+          }
+        }
+      ]
+    }
+  ]
+}

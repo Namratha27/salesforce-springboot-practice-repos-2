@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/employee-api-springboot/employeeapi.iml" filepath="$PROJECT_DIR$/employee-api-springboot/employeeapi.iml" />
+      <module fileurl="file://$PROJECT_DIR$/employee-logging-api-springboot/loggingemployeeapi.iml" filepath="$PROJECT_DIR$/employee-logging-api-springboot/loggingemployeeapi.iml" />
+      <module fileurl="file://$PROJECT_DIR$/order-api-springboot/orderapi.iml" filepath="$PROJECT_DIR$/order-api-springboot/orderapi.iml" />
+      <module fileurl="file://$PROJECT_DIR$/product-api-springboot/productapi.iml" filepath="$PROJECT_DIR$/product-api-springboot/productapi.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/salesforce-springboot-practice-repos.iml" filepath="$PROJECT_DIR$/.idea/salesforce-springboot-practice-repos.iml" />
+      <module fileurl="file://$PROJECT_DIR$/student-api-validation-springboot/studentapi.iml" filepath="$PROJECT_DIR$/student-api-validation-springboot/studentapi.iml" />
+    </modules>
+  </component>
+</project>
